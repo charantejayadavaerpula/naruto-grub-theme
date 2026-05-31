@@ -1,0 +1,150 @@
+# ============================================================
+# NARUTO GRUB THEME — naruto-grub-theme
+# Place this folder in: /boot/grub/themes/naruto-grub-theme/
+# Then set: GRUB_THEME="/boot/grub/themes/naruto-grub-theme/theme.txt"
+# in /etc/default/grub, and run: sudo update-grub
+# ============================================================
+
+# ----- Global -----------------------------------------------
+desktop-image: "background.png"
+desktop-color: "#000000"
+title-color: "#ff8c00"
+message-color: "#ff8c00"
+message-bg-color: "#000000"
+
+# ----- Title label -------------------------------------------
++ label {
+  left  = 4%
+  top   = 8%
+  width = 38%
+  align = "left"
+  text  = "NARUTO うずまきナルト"
+  color = "#ff8c00"
+  font  = "JetBrains Mono Regular 24"
+}
+
+# ----- Subtitle / instruction --------------------------------
++ label {
+  left  = 4%
+  top   = 14%
+  width = 38%
+  align = "left"
+  text  = "// select os using arrow keys"
+  color = "#cc7700"
+  font  = "JetBrains Mono Regular 20"
+}
+
+# ----- Horizontal rule (1-px image) -------------------------
+# + image {
+#   left   = 4%
+#   top    = 17%
+#   width  = 38%
+#   height = 1
+#   file   = "divider.png"
+# }
+
+# ----- Boot menu --------------------------------------------
++ boot_menu {
+  left    = 4%
+  top     = 18%
+  width   = 38%
+  height  = 52%
+  item_font             = "JetBrains Mono Regular 22"
+  item_color            = "#888888"
+  selected_item_color   = "#ffffff"
+  selected_item_pixmap_style = "select_*.png"
+  item_height           = 34
+  item_padding          = 10
+  item_spacing          = 3
+  icon_width            = 24
+  icon_height           = 24
+  scrollbar             = false
+}
+
+# ----- Countdown / progress bar -----------------------------
++ progress_bar {
+  id           = "__timeout__"
+  left         = 4%
+  top          = 72%
+  width        = 38%
+  height       = 4
+  fg_color     = "#ff7700"
+  bg_color     = "#1a0a00"
+  border_color = "#331100"
+  font         = "JetBrains Mono Regular 20"
+  text_color   = "#cc6600"
+  align        = "left"
+  show_text    = true
+  text         = "@{remaining} seconds until auto-boot"
+}
+
+# ----- System info labels ------------------------------------
+# Hardware Info: CPU, RAM
++ label {
+  left  = 4%
+  top   = 80%
+  width = 16%
+  align = "left"
+  text  = "CPU"
+  color = "#ff6600"
+  font  = "JetBrains Mono Regular 20"
+}
++ label {
+  left  = 4%
+  top   = 83%
+  width = 30%
+  align = "left"
+  text  = "__CPU__"
+  color = "#aaaaaa"
+  font  = "JetBrains Mono Regular 20"
+}
+
++ label {
+  left  = 40%
+  top   = 80%
+  width = 16%
+  align = "left"
+  text  = "RAM"
+  color = "#ff6600"
+  font  = "JetBrains Mono Regular 20"
+}
++ label {
+  left  = 40%
+  top   = 83%
+  width = 16%
+  align = "left"
+  text  = "__RAM__"
+  color = "#aaaaaa"
+  font  = "JetBrains Mono Regular 20"
+}
+
+# Row 2: GPU
++ label {
+  left  = 4%
+  top   = 87%
+  width = 16%
+  align = "left"
+  text  = "GPU"
+  color = "#ff6600"
+  font  = "JetBrains Mono Regular 20"
+}
++ label {
+  left  = 4%
+  top   = 90%
+  width = 30%
+  align = "left"
+  text  = "__GPU__"
+  color = "#aaaaaa"
+  font  = "JetBrains Mono Regular 20"
+}
+
+# ----- Footer seal -------------------------------------------
++ label {
+  left  = 60%
+  top   = 95%
+  width = 38%
+  align = "right"
+  text  = "KONOHAGAKURE"
+  color = "#331100"
+  font  = "JetBrains Mono Regular 20"
+}
