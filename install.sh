@@ -31,6 +31,24 @@ sed -i "s|__CPU__|${INFO_CPU}|g" "${THEME_DIR}/theme.txt"
 sed -i "s|__RAM__|${INFO_RAM}|g" "${THEME_DIR}/theme.txt"
 sed -i "s|__GPU__|${INFO_GPU}|g" "${THEME_DIR}/theme.txt"
 
+echo "-> Adding Poweroff and Reboot entries to GRUB..."
+# Create a custom config for power off and reboot if it doesn't already exist
+CUSTOM_POWER_CONF="/etc/grub.d/41_custom_power"
+if [ ! -f "${CUSTOM_POWER_CONF}" ]; then
+  cat << 'EOF' > "${CUSTOM_POWER_CONF}"
+#!/bin/sh
+exec tail -n +3 $0
+
+menuentry "Reboot" --class restart {
+    reboot
+}
+
+menuentry "Poweroff" --class shutdown {
+    halt
+}
+EOF
+  chmod +x "${CUSTOM_POWER_CONF}"
+fi
 
 # Backup and patch /etc/default/grub
 cp "${GRUB_CFG}" "${GRUB_CFG}.bak"
