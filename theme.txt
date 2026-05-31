@@ -55,7 +55,7 @@ message-bg-color: "#000000"
   selected_item_pixmap_style = "select_*.png"
   item_height           = 34
   item_padding          = 10
-  item_spacing          = 3
+  item_spacing          = 12
   icon_width            = 24
   icon_height           = 24
   scrollbar             = false
@@ -92,7 +92,7 @@ message-bg-color: "#000000"
 + label {
   left  = 4%
   top   = 83%
-  width = 30%
+  width = 80%
   align = "left"
   text  = "__CPU__"
   color = "#aaaaaa"
@@ -100,7 +100,7 @@ message-bg-color: "#000000"
 }
 
 + label {
-  left  = 40%
+  left  = 75%
   top   = 80%
   width = 16%
   align = "left"
@@ -109,7 +109,7 @@ message-bg-color: "#000000"
   font  = "JetBrains Mono Regular 20"
 }
 + label {
-  left  = 40%
+  left  = 75%
   top   = 83%
   width = 16%
   align = "left"
@@ -131,7 +131,7 @@ message-bg-color: "#000000"
 + label {
   left  = 4%
   top   = 90%
-  width = 30%
+  width = 80%
   align = "left"
   text  = "__GPU__"
   color = "#aaaaaa"

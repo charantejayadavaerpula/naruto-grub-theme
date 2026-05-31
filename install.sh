@@ -19,11 +19,11 @@ echo "→ Installing ${THEME_NAME} to ${THEME_DIR}..."
 mkdir -p "${THEME_DIR}"
 cp -r ./* "${THEME_DIR}/"
 echo "-> Fetching system information..."
-INFO_CPU=$(grep -m1 "model name" /proc/cpuinfo | cut -d':' -f2 | sed -e 's/^[ \t]*//' | sed 's/\(.\{22\}\).*/\1.../' || echo "Unknown CPU")
+INFO_CPU=$(grep -m1 "model name" /proc/cpuinfo | cut -d':' -f2 | sed -e 's/^[ \t]*//' || echo "Unknown CPU")
 # Try getting exact physical RAM from dmidecode, fallback to calculating Base-10 equivalent of usable RAM
 INFO_RAM=$(dmidecode -t memory 2>/dev/null | awk '/Size: [0-9]+ MB/ {s+=$2/1024} /Size: [0-9]+ GB/ {s+=$2} END {if(s>0) printf "%.0f GB", s; else exit 1}' || awk '/MemTotal/ { printf "%.1f GB", $2 * 1024 / 1000000000 }' /proc/meminfo)
 # Fetch GPU details, default if missing
-INFO_GPU=$(lspci 2>/dev/null | grep -i -E 'VGA|3D' | awk -F': ' '{print $2}' | sed 's/ (rev .*//' | head -n 1 | sed 's/\(.\{25\}\).*/\1.../')
+INFO_GPU=$(lspci 2>/dev/null | grep -i -E 'VGA|3D' | awk -F': ' '{print $2}' | sed 's/ (rev .*//' | head -n 1)
 [ -z "$INFO_GPU" ] && INFO_GPU="Not detected"
 
 echo "-> Injecting system info into theme.txt..."

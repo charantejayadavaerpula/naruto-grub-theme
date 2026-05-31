@@ -23,7 +23,7 @@ chmod +x install.sh
 ```
 
 ```bash
-sudo bash install.sh
+sudo ./install.sh
 ```
 
 The installer script will:
