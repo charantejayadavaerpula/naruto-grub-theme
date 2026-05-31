@@ -18,6 +18,9 @@ naruto-grub-theme/
 ```
 
 ## Quick Install (Debian / Ubuntu / Arch / Fedora)
+```bash
+chmod +x install.sh
+```
 
 ```bash
 sudo bash install.sh
@@ -76,3 +79,5 @@ sudo update-grub
 
 ## Credits
 Background art: CHARAN (as watermarked in the source image)
+
+# naruto-grub-theme
